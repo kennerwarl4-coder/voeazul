@@ -190,6 +190,10 @@ app.post('/api/webhooks/evopay', async (req, res) => {
   res.sendStatus(200);
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em ${PUBLIC_BASE_URL}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Servidor rodando em ${PUBLIC_BASE_URL}`);
+  });
+}
+
+module.exports = app;
