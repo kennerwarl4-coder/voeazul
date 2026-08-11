@@ -1359,6 +1359,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     if(!flight) return;
     azbSelectedFlight = flight;
     azbPurchaseFired = false;
+    azbCurrentPixId = null;
+    azbPixExpired = false;
     if(typeof fbq === 'function'){
       fbq('track', 'InitiateCheckout', {
         value: flight.price,
@@ -1414,18 +1416,43 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
   }
 
   var azbCurrentPixId = null;
+  var azbPixExpired = false;
   var azbCountdownInterval = null;
   var azbPollInterval = null;
   var azbPurchaseFired = false;
 
+  var AZB_TRACKING_KEYS = ['src', 'sck', 'utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term'];
+  var AZB_TRACKING_STORAGE_KEY = 'azb_tracking';
+
+  function azbCaptureTracking(){
+    var params = new URLSearchParams(window.location.search);
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem(AZB_TRACKING_STORAGE_KEY) || '{}'); } catch(e){ stored = {}; }
+    var changed = false;
+    AZB_TRACKING_KEYS.forEach(function(key){
+      var value = params.get(key);
+      if(value){ stored[key] = value; changed = true; }
+    });
+    if(changed){
+      try { sessionStorage.setItem(AZB_TRACKING_STORAGE_KEY, JSON.stringify(stored)); } catch(e){}
+    }
+    return stored;
+  }
+  azbCaptureTracking();
+
+  function azbGetTracking(){
+    try { return JSON.parse(sessionStorage.getItem(AZB_TRACKING_STORAGE_KEY) || '{}'); } catch(e){ return {}; }
+  }
+
   function azbStartPixCountdown(){
     azbStopPixCountdown();
+    azbPixExpired = false;
     var remaining = 599;
     var el = document.getElementById('azb-pix-countdown');
     function tick(){
       var m = Math.floor(remaining/60), s = remaining%60;
       el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-      if(remaining <= 0){ clearInterval(azbCountdownInterval); azbCountdownInterval = null; return; }
+      if(remaining <= 0){ clearInterval(azbCountdownInterval); azbCountdownInterval = null; azbPixExpired = true; return; }
       remaining--;
     }
     tick();
@@ -1601,6 +1628,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 
     document.getElementById('azb-passenger-form').addEventListener('submit', async function(e){
       e.preventDefault();
+      azbUpdateModalTotal();
+
+      if(azbCurrentPixId && !azbPixExpired){
+        azbShowStep(3);
+        azbStartPixPolling();
+        return;
+      }
+
       var submitBtn = e.target.querySelector('button[type="submit"]');
       var originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
@@ -1618,7 +1653,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
               phone: document.getElementById('azb-pax-phone').value,
               cpf: document.getElementById('azb-pax-cpf').value
             },
-            pricing: { total: total }
+            pricing: { total: total, tracking: azbGetTracking() }
           })
         });
         if(!res.ok) throw new Error('Falha ao gerar a cobrança Pix.');
