@@ -578,7 +578,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
   </form>
   <div class="azb-search-trust">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <span>Site seguro · Pagamento protegido via Pix ou cartão</span>
+    <span id="azb-search-trust-text">Site seguro · Pagamento protegido via Pix ou cartão</span>
   </div>
 </div>
 
@@ -764,7 +764,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
               <span class="azb-option-card-title">Pix</span>
               <span class="azb-option-card-sub">Aprovação na hora, sem sair da página</span>
             </label>
-            <label class="azb-option-card">
+            <label class="azb-option-card" id="azb-card-method-option">
               <input type="radio" name="azb-payment-method" value="card">
               <span class="azb-option-card-title">Cartão de crédito</span>
               <span class="azb-option-card-sub">Checkout seguro externo (SigiloPay)</span>
@@ -837,7 +837,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
         </div>
         <div class="azb-trust-badge">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Pagamento via Pix ou cartão</span>
+          <span id="azb-summary-trust-text">Pagamento via Pix ou cartão</span>
         </div>
       </div>
     </aside>
@@ -1011,6 +1011,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-payment-methods{grid-template-columns:repeat(2,1fr);margin-bottom:16px;}
 .azb-payment-methods .azb-option-card{padding:16px 12px;}
 .azb-option-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:9px 8px 8px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
+.azb-option-card[hidden]{display:none;}
+.azb-payment-methods--single{grid-template-columns:1fr;}
 .azb-option-card:hover{border-color:#00a8e8;box-shadow:0 4px 12px rgba(0,168,232,0.12);}
 .azb-option-card input{position:absolute;top:6px;left:6px;margin:0;}
 .azb-option-card:has(input:checked){border-color:#00a8e8;background:#F0FAFF;}
@@ -1557,6 +1559,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     return pnr;
   }
 
+  // Cartão via checkout hospedado da SigiloPay depende de ativação manual de formas de
+  // pagamento pela própria SigiloPay (contatar o suporte deles). Até isso ser confirmado,
+  // escondemos a opção pra não expor um erro pro cliente — o endpoint /api/checkout/card
+  // e o restante do código continuam prontos, é só virar essa flag pra true depois.
+  var AZB_CARD_PAYMENT_ENABLED = false;
+
   var azbCurrentPixId = null;
   var azbPixExpired = false;
   var azbCountdownInterval = null;
@@ -1645,6 +1653,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     azbPopulateSelects();
     azbSetupDates();
     azbRenderPopularRoutes();
+
+    if(!AZB_CARD_PAYMENT_ENABLED){
+      document.getElementById('azb-card-method-option').hidden = true;
+      document.querySelector('.azb-payment-methods').classList.add('azb-payment-methods--single');
+      document.getElementById('azb-search-trust-text').textContent = 'Site seguro · Pagamento protegido via Pix';
+      document.getElementById('azb-summary-trust-text').textContent = 'Pagamento via Pix oficial';
+    }
 
     if(new URLSearchParams(window.location.search).get('pagamento') === 'confirmando'){
       azbShowToast('Recebemos seu pagamento! Estamos confirmando — isso pode levar alguns instantes.');
@@ -1830,9 +1845,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
       azbShowStep(3);
     });
 
-    document.getElementById('azb-payment-continue').addEventListener('click', async function(){
-      var method = document.querySelector('input[name="azb-payment-method"]:checked').value;
-      var btn = this;
+    async function azbHandlePaymentContinue(){
+      var method = AZB_CARD_PAYMENT_ENABLED
+        ? document.querySelector('input[name="azb-payment-method"]:checked').value
+        : 'pix';
+      var btn = document.getElementById('azb-payment-continue');
       var originalLabel = btn.textContent;
       var errorEl = document.getElementById('azb-payment-error');
       errorEl.textContent = '';
@@ -1882,7 +1899,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
         btn.disabled = false;
         btn.textContent = originalLabel;
       }
-    });
+    }
+    document.getElementById('azb-payment-continue').addEventListener('click', azbHandlePaymentContinue);
 
     document.getElementById('azb-step3-back-pix').addEventListener('click', function(){
       azbShowStep(2);
