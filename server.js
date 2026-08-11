@@ -23,6 +23,10 @@ app.use(express.static(__dirname));
 // Guarda os pedidos em memória (reinicia se o servidor reiniciar — ok para um projeto desse porte).
 const orders = new Map();
 
+// A EvoPay/SigiloPay bloqueia polling repetido no status da transação (ver docs: "Polling bloqueado")
+// — o fluxo esperado é webhook como fonte principal, com consulta ao vivo só como reserva ocasional.
+const LIVE_CHECK_MIN_INTERVAL_MS = 20000;
+
 function centavos(v) {
   return Math.round(v * 100);
 }
@@ -129,7 +133,8 @@ app.post('/api/checkout/pix', async (req, res) => {
       flight,
       passenger,
       pricing: { ...pricing, taxAmount: pix.taxAmount },
-      createdAt: new Date()
+      createdAt: new Date(),
+      lastLiveCheck: 0
     };
     orders.set(pix.id, record);
 
@@ -163,7 +168,11 @@ app.get('/api/checkout/pix/:id/status', async (req, res) => {
   const record = orders.get(id);
   if (!record) return res.status(404).json({ error: 'Pedido não encontrado.' });
 
-  if (record.status !== 'paid') {
+  // O webhook (finalizeOrderAsPaid) é a fonte principal de atualização de status.
+  // Só consultamos a EvoPay ao vivo de vez em quando, como reserva caso o webhook atrase/falhe.
+  const now = Date.now();
+  if (record.status !== 'paid' && now - record.lastLiveCheck >= LIVE_CHECK_MIN_INTERVAL_MS) {
+    record.lastLiveCheck = now;
     try {
       const fresh = await evopayGetPix(id);
       const paid = fresh.status && fresh.status.toUpperCase() !== 'PENDING';
