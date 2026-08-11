@@ -492,7 +492,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
       <button type="button" class="azb-pill azb-pill--accent" id="azb-pax-pill">1 Passageiro <svg class="azb-chev" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="azb-pax-panel" id="azb-pax-panel" hidden>
         <div class="azb-pax-panel-header">
-          <button type="button" class="azb-pax-back" id="azb-pax-back" aria-label="Voltar">‹</button>
+          <button type="button" class="azb-pax-back" id="azb-pax-back" aria-label="Voltar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6L5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span>Passageiro</span>
         </div>
         <div class="azb-pax-panel-body">
@@ -500,25 +500,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
           <div class="azb-pax-row">
             <span class="azb-pax-label">Adulto <small>(12+)</small></span>
             <div class="azb-stepper">
-              <button type="button" class="azb-step" data-pax="adult" data-delta="-1" aria-label="Diminuir">−</button>
+              <button type="button" class="azb-step" data-pax="adult" data-delta="-1" aria-label="Diminuir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               <span id="azb-count-adult">1</span>
-              <button type="button" class="azb-step" data-pax="adult" data-delta="1" aria-label="Aumentar">+</button>
+              <button type="button" class="azb-step" data-pax="adult" data-delta="1" aria-label="Aumentar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             </div>
           </div>
           <div class="azb-pax-row">
             <span class="azb-pax-label">Crianças <small>(2 a 11 anos)</small></span>
             <div class="azb-stepper">
-              <button type="button" class="azb-step" data-pax="child" data-delta="-1" aria-label="Diminuir">−</button>
+              <button type="button" class="azb-step" data-pax="child" data-delta="-1" aria-label="Diminuir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               <span id="azb-count-child">0</span>
-              <button type="button" class="azb-step" data-pax="child" data-delta="1" aria-label="Aumentar">+</button>
+              <button type="button" class="azb-step" data-pax="child" data-delta="1" aria-label="Aumentar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             </div>
           </div>
           <div class="azb-pax-row">
             <span class="azb-pax-label">Bebê <small>(0 a 23 meses)</small></span>
             <div class="azb-stepper">
-              <button type="button" class="azb-step" data-pax="infant" data-delta="-1" aria-label="Diminuir">−</button>
+              <button type="button" class="azb-step" data-pax="infant" data-delta="-1" aria-label="Diminuir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
               <span id="azb-count-infant">0</span>
-              <button type="button" class="azb-step" data-pax="infant" data-delta="1" aria-label="Aumentar">+</button>
+              <button type="button" class="azb-step" data-pax="infant" data-delta="1" aria-label="Aumentar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             </div>
           </div>
         </div>
@@ -538,11 +538,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 
   <form id="azb-form" class="azb-fields" autocomplete="off">
     <div class="azb-fieldbox">
+      <svg class="azb-fieldbox-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
       <label for="azb-origin">De</label>
       <input type="text" id="azb-origin" list="azb-airports-dl" placeholder="Selecione a origem" autocomplete="off" required>
       <svg class="azb-chev azb-fieldbox-chev" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
+    <button type="button" class="azb-swap-btn" id="azb-swap-btn" aria-label="Trocar origem e destino">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7H17M17 7L13 3M17 7L13 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 17H7M7 17L11 13M7 17L11 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <div class="azb-fieldbox">
+      <svg class="azb-fieldbox-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
       <label for="azb-destination">Para</label>
       <input type="text" id="azb-destination" list="azb-airports-dl" placeholder="Selecione o destino" autocomplete="off" required>
       <svg class="azb-chev azb-fieldbox-chev" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -571,6 +576,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     <input type="hidden" id="azb-passengers" value="1">
     <button type="submit" class="azb-search-btn">Reserve agora</button>
   </form>
+  <div class="azb-search-trust">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Site seguro · Pagamento protegido via Pix ou cartão</span>
+  </div>
 </div>
 
 
@@ -601,18 +610,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     <a href="#" id="azb-checkout-logo" class="azb-checkout-logo"><img src="images/ad-large-default-2.svg" alt="Azul Airlines" class="azb-checkout-logo-img"></a>
   </div>
 
-  <div class="azb-stepper" id="azb-stepper">
-    <div class="azb-step is-active" data-step="1">
+  <div class="azb-trust-strip">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Ambiente seguro · Conexão criptografada (HTTPS)</span>
+  </div>
+
+  <div class="azb-checkout-stepper" id="azb-stepper">
+    <div class="azb-checkout-step-item is-active" data-step="1">
       <span class="azb-step-circle">1</span>
       <span class="azb-step-label">Voo</span>
     </div>
     <div class="azb-step-line"></div>
-    <div class="azb-step" data-step="2">
+    <div class="azb-checkout-step-item" data-step="2">
       <span class="azb-step-circle">2</span>
       <span class="azb-step-label">Dados</span>
     </div>
     <div class="azb-step-line"></div>
-    <div class="azb-step" data-step="3">
+    <div class="azb-checkout-step-item" data-step="3">
       <span class="azb-step-circle">3</span>
       <span class="azb-step-label">Pagamento</span>
     </div>
@@ -624,6 +638,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
       <div id="azb-checkout-step1" class="azb-checkout-step">
         <h2 class="azb-checkout-title">Complete sua reserva</h2>
         <div id="azb-modal-summary" class="azb-modal-summary"></div>
+
+        <div class="azb-fare-rules">
+          <h4>Regras da tarifa</h4>
+          <ul>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Reembolsável, com cobrança de taxa</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Remarcação de data permitida, com cobrança de taxa</li>
+            <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 1 item pessoal incluído (até 10kg)</li>
+            <li class="is-muted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Bagagem despachada não incluída (disponível abaixo)</li>
+          </ul>
+        </div>
 
         <div class="azb-modal-section">
           <h4>Bagagem</h4>
@@ -689,48 +713,98 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
           <div class="azb-field">
             <label for="azb-pax-name">Nome completo</label>
             <input type="text" id="azb-pax-name" placeholder="Como está no documento" required>
-          </div>
-          <div class="azb-field">
-            <label for="azb-pax-email">E-mail</label>
-            <input type="email" id="azb-pax-email" placeholder="voce@email.com" required>
+            <span class="azb-field-error">Informe seu nome completo</span>
           </div>
           <div class="azb-payment-row">
             <div class="azb-field">
-              <label for="azb-pax-phone">Telefone</label>
-              <input type="text" id="azb-pax-phone" placeholder="(00) 00000-0000" maxlength="15" required>
+              <label for="azb-pax-birthdate">Data de nascimento</label>
+              <input type="date" id="azb-pax-birthdate" required>
+              <span class="azb-field-error">Informe sua data de nascimento</span>
             </div>
             <div class="azb-field">
               <label for="azb-pax-cpf">CPF</label>
-              <input type="text" id="azb-pax-cpf" placeholder="000.000.000-00" maxlength="14" required>
+              <input type="text" id="azb-pax-cpf" placeholder="000.000.000-00" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Digite um CPF válido" required>
+              <span class="azb-field-error">Informe um CPF válido</span>
+              <small class="azb-field-hint">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Usado apenas para emissão da passagem, protegido por criptografia
+              </small>
             </div>
           </div>
+          <div class="azb-payment-row">
+            <div class="azb-field">
+              <label for="azb-pax-email">E-mail</label>
+              <input type="email" id="azb-pax-email" placeholder="voce@email.com" required>
+              <span class="azb-field-error">Informe um e-mail válido</span>
+            </div>
+            <div class="azb-field">
+              <label for="azb-pax-phone">Telefone</label>
+              <input type="text" id="azb-pax-phone" placeholder="(00) 00000-0000" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{3,4}" title="Digite um telefone válido" required>
+              <span class="azb-field-error">Informe um telefone válido</span>
+            </div>
+          </div>
+          <label class="azb-terms-row">
+            <input type="checkbox" id="azb-terms" required>
+            <span>Li e aceito os <a href="#" onclick="return false;">Termos e Condições de Uso</a> e a <a href="#" onclick="return false;">Política de Cancelamento</a></span>
+          </label>
           <div class="azb-checkout-actions">
-            <button type="button" class="azb-modal-back" id="azb-step2-back">← Voltar</button>
+            <button type="button" class="azb-modal-back" id="azb-step2-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6L5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar</button>
             <button type="submit" class="azb-search-btn azb-confirm-btn">Continuar para pagamento</button>
           </div>
         </form>
       </div>
 
       <div id="azb-checkout-step3" class="azb-checkout-step" hidden>
-        <h2 class="azb-checkout-title">Pagamento via Pix</h2>
-        <div class="azb-pix-box">
-          <img class="azb-pix-qr" id="azb-pix-qr" alt="QR Code Pix">
-          <p class="azb-pix-hint">Abra o app do seu banco, escaneie o QR Code ou use o Pix copia e cola abaixo.</p>
-          <div class="azb-pix-code-row">
-            <input type="text" id="azb-pix-code" class="azb-pix-code" readonly>
-            <button type="button" class="azb-modal-back azb-pix-copy-btn" id="azb-pix-copy">Copiar</button>
+        <h2 class="azb-checkout-title">Pagamento</h2>
+
+        <div id="azb-payment-chooser">
+          <div class="azb-option-cards azb-payment-methods">
+            <label class="azb-option-card">
+              <input type="radio" name="azb-payment-method" value="pix" checked>
+              <span class="azb-option-card-title">Pix</span>
+              <span class="azb-option-card-sub">Aprovação na hora, sem sair da página</span>
+            </label>
+            <label class="azb-option-card">
+              <input type="radio" name="azb-payment-method" value="card">
+              <span class="azb-option-card-title">Cartão de crédito</span>
+              <span class="azb-option-card-sub">Checkout seguro externo (SigiloPay)</span>
+            </label>
           </div>
-          <div class="azb-pix-timer">Expira em <strong id="azb-pix-countdown">09:59</strong></div>
+          <p class="azb-field-error" id="azb-payment-error"></p>
+          <div class="azb-checkout-actions">
+            <button type="button" class="azb-modal-back" id="azb-step3-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6L5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar</button>
+            <button type="button" class="azb-search-btn azb-confirm-btn" id="azb-payment-continue">Continuar</button>
+          </div>
         </div>
-        <div class="azb-checkout-actions">
-          <button type="button" class="azb-modal-back" id="azb-step3-back">← Voltar</button>
-          <button type="button" class="azb-search-btn azb-confirm-btn" id="azb-pix-confirm">Verificar pagamento</button>
+
+        <div id="azb-pix-box-wrap" hidden>
+          <div class="azb-pix-box">
+            <div class="azb-pix-brand">
+              <span class="azb-pix-wordmark">Pix</span>
+              <span class="azb-pix-brand-label">Pagamento instantâneo do Banco Central</span>
+            </div>
+            <img class="azb-pix-qr" id="azb-pix-qr" alt="QR Code Pix">
+            <p class="azb-pix-hint">Abra o app do seu banco, escaneie o QR Code ou use o Pix copia e cola abaixo.</p>
+            <div class="azb-pix-code-row">
+              <input type="text" id="azb-pix-code" class="azb-pix-code" readonly>
+              <button type="button" class="azb-modal-back azb-pix-copy-btn" id="azb-pix-copy">Copiar</button>
+            </div>
+            <div class="azb-pix-timer">Expira em <strong id="azb-pix-countdown">09:59</strong></div>
+            <div class="azb-pix-secure-note">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Pagamento processado com criptografia de ponta a ponta. A Azul nunca solicita senha ou dados do cartão pelo Pix.
+            </div>
+          </div>
+          <div class="azb-checkout-actions">
+            <button type="button" class="azb-modal-back" id="azb-step3-back-pix"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6L5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar</button>
+            <button type="button" class="azb-search-btn azb-confirm-btn" id="azb-pix-confirm">Verificar pagamento</button>
+          </div>
         </div>
       </div>
 
       <div id="azb-checkout-success" class="azb-checkout-step azb-checkout-success" hidden>
         <div class="azb-success-icon">
-          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#00a8e8"/><path d="M7 12.5L10.5 16L17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="azb-success-check" width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><path d="M7 12.5L10.5 16L17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <h2 class="azb-checkout-title">Reserva confirmada!</h2>
         <p class="azb-success-text">Código da reserva: <strong id="azb-success-pnr"></strong></p>
@@ -752,30 +826,62 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
         <div class="azb-summary-line"><span>Seguro</span><span id="azb-summary-insurance">—</span></div>
       </div>
       <div class="azb-summary-total"><span>Total</span><strong id="azb-summary-total-value">R$ 0,00</strong></div>
+      <div class="azb-trust-badges">
+        <div class="azb-trust-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Conexão segura SSL</span>
+        </div>
+        <div class="azb-trust-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5V11C4 16 7.5 20.5 12 22C16.5 20.5 20 16 20 11V5L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Dados protegidos com criptografia</span>
+        </div>
+        <div class="azb-trust-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Pagamento via Pix ou cartão</span>
+        </div>
+      </div>
     </aside>
   </div>
 </div>
 <div id="azb-toast" class="azb-toast" hidden></div>
 
 <style>
+:root{
+  --azb-navy:#003366; --azb-blue:#00a8e8; --azb-blue-mid:#026CB6;
+  --azb-blue-tint:#F0FAFF; --azb-teal-tint:#E7F6F9;
+  --azb-green:#1E9E5A; --azb-red:#B82C25; --azb-orange:#C2540A;
+  --azb-text:#1a1a1a; --azb-text-secondary:#606060; --azb-text-muted:#8A96A3;
+  --azb-border:#D8DEE4; --azb-border-light:#E5E7EB;
+  --azb-panel-1:#F8FAFC; --azb-panel-2:#F5F7FA;
+  --azb-space-1:4px; --azb-space-2:8px; --azb-space-3:12px; --azb-space-4:16px; --azb-space-5:24px; --azb-space-6:32px;
+  --azb-fs-2xs:11px; --azb-fs-xs:12px; --azb-fs-sm:13px; --azb-fs-base:14px; --azb-fs-md:16px;
+  --azb-fs-lg:18px; --azb-fs-xl:20px; --azb-fs-2xl:24px; --azb-fs-3xl:28px; --azb-fs-4xl:32px;
+  --azb-radius-sm:6px; --azb-radius-md:8px; --azb-radius-lg:10px; --azb-radius-xl:14px;
+  --azb-shadow-sm:0 2px 8px rgba(0,0,0,0.08);
+  --azb-shadow-md:0 8px 24px rgba(0,51,102,0.08);
+  --azb-shadow-lg:0 12px 30px rgba(0,0,0,0.15);
+}
 .azh-wrap{background-size:cover;background-position:center;padding:36px 20px 64px;min-width:0;max-width:100%;}
 .azh-inner{max-width:1024px;margin:0 auto;}
-.azh-title{color:#041E42;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:clamp(30px,5vw,48px);line-height:1.15;text-align:left;margin:0;background:rgba(255,255,255,0.75);border-radius:8px 8px 0 0;padding:26px 32px;}
-.azh-price{color:#026CB6;}
-.azh-tabs{display:flex;gap:10px;overflow-x:auto;margin-bottom:0;padding-bottom:2px;}
+.azh-title{color:var(--azb-navy);font-family:'Roboto',Arial,sans-serif;font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.2;letter-spacing:-.01em;text-align:left;margin:0;background:rgba(255,255,255,0.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--azb-radius-xl) var(--azb-radius-xl) 0 0;padding:30px 34px;box-shadow:var(--azb-shadow-md);}
+.azh-price{color:var(--azb-blue);font-weight:900;}
+.azh-tabs{display:flex;gap:10px;overflow-x:auto;margin-bottom:0;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none;}
+.azh-tabs::-webkit-scrollbar{display:none;}
 .azh-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:120px;min-height:68px;padding:10px;background:transparent;border:none;border-bottom:3px solid rgba(255,255,255,0.35);border-radius:0;color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;cursor:pointer;flex-shrink:0;transition:background .15s,color .15s,border-color .15s;}
 .azh-tab:hover{background:rgba(255,255,255,0.12);border-bottom-color:#fff;color:#fff;}
 .azh-tab.is-active{background:#026CB6;border-bottom-color:#026CB6;border-radius:4px 4px 0 0;color:#fff;}
-.azh-card{background:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.25);padding:26px;margin-top:16px;}
+.azh-card{background:#fff;border-radius:var(--azb-radius-xl);box-shadow:var(--azb-shadow-lg);padding:26px;margin-top:16px;}
 .azb-card{overflow:hidden;padding-top:0;}
-.azb-card-topbar{height:6px;margin:0 -26px 22px;background:linear-gradient(90deg,#003366,#00a8e8);}
-.azb-results{max-width:1024px;margin:20px auto 0;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.2);padding:24px;position:relative;overflow:hidden;padding-top:0;}
+.azb-card-topbar{height:6px;margin:0 -26px 22px;background:linear-gradient(90deg,#003366,#00a8e8);border-radius:var(--azb-radius-xl) var(--azb-radius-xl) 0 0;}
+.azb-search-trust{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:'Roboto',Arial,sans-serif;font-size:var(--azb-fs-2xs);color:var(--azb-text-muted);font-weight:600;}
+.azb-search-trust svg{color:var(--azb-blue-mid);flex-shrink:0;}
+.azb-results{max-width:1024px;margin:20px auto 0;background:#fff;border-radius:var(--azb-radius-xl);box-shadow:var(--azb-shadow-lg);padding:24px;position:relative;overflow:hidden;padding-top:0;}
 .azb-results .azb-card-topbar{margin:0 -24px 20px;}
 
-.azb-pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
-.azb-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:6px;background:#fff;border:1.5px solid #D8DEE4;color:#C2540A;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s;}
-.azb-pill--accent{border-color:#9DCFEE;color:#026CB6;}
-.azb-pill:hover{border-color:#026CB6;}
+.azb-pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.azb-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--azb-radius-md);background:#fff;border:1.5px solid #D8DEE4;color:#C2540A;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,box-shadow .15s,background .15s;}
+.azb-pill--accent{border-color:#9DCFEE;color:var(--azb-blue-mid);background:var(--azb-blue-tint);}
+.azb-pill:hover{border-color:#026CB6;box-shadow:var(--azb-shadow-sm);}
 .azb-chev{color:#8A96A3;flex-shrink:0;}
 .azb-pill-wrap{position:relative;}
 .azb-dropdown{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid #E5E7EB;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.15);padding:8px;z-index:20;min-width:170px;}
@@ -787,7 +893,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 
 .azb-pax-panel{position:absolute;top:calc(100% + 6px);left:0;width:300px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.18);overflow:hidden;z-index:20;}
 .azb-pax-panel-header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#E7F6F9;color:#003366;font-family:'Roboto',Arial,sans-serif;font-size:14px;font-weight:700;}
-.azb-pax-back{border:none;background:none;color:#026CB6;font-size:20px;line-height:1;cursor:pointer;padding:0;}
+.azb-pax-back{border:none;background:none;color:#026CB6;display:inline-flex;align-items:center;cursor:pointer;padding:0;}
 .azb-pax-panel-body{padding:16px;}
 .azb-pax-panel-body h5{margin:0 0 12px;font-family:'Roboto',Arial,sans-serif;font-size:13px;color:#8A96A3;font-weight:600;text-transform:uppercase;letter-spacing:.3px;}
 .azb-pax-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F0F4F8;}
@@ -802,16 +908,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-pax-panel-footer button{border:none;background:none;color:#026CB6;font-family:'Roboto',Arial,sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
 
 .azb-fields{display:flex;flex-wrap:wrap;gap:10px;}
-.azb-fieldbox{position:relative;flex:1 1 200px;min-width:180px;border:1.5px solid #D8DEE4;border-radius:10px;padding:9px 30px 9px 14px;display:flex;flex-direction:column;gap:2px;}
+.azb-fieldbox{position:relative;flex:1 1 200px;min-width:180px;border:1.5px solid #D8DEE4;border-radius:var(--azb-radius-md);padding:9px 30px 9px 34px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,box-shadow .15s;}
+.azb-fieldbox:focus-within{border-color:var(--azb-blue);box-shadow:0 0 0 3px rgba(0,168,232,0.12);}
+.azb-fieldbox-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--azb-blue-mid);flex-shrink:0;}
 .azb-fieldbox label{font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;color:#026CB6;}
 .azb-fieldbox input{border:none;outline:none;font-family:'Roboto',Arial,sans-serif;font-size:14px;color:#1a1a1a;background:transparent;padding:0;}
 .azb-fieldbox input::placeholder{color:#8A96A3;}
 .azb-fieldbox-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);}
-.azb-datebox{flex:1 1 260px;min-width:220px;display:flex;border:1.5px solid #D8DEE4;border-radius:10px;overflow:hidden;}
+.azb-swap-btn{flex:0 0 auto;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--azb-border);background:#fff;color:var(--azb-blue-mid);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s,transform .25s;padding:0;}
+.azb-swap-btn:hover{border-color:var(--azb-blue);background:var(--azb-blue-tint);transform:rotate(180deg);}
+.azb-datebox{flex:1 1 260px;min-width:220px;display:flex;border:1.5px solid #D8DEE4;border-radius:var(--azb-radius-md);overflow:hidden;transition:border-color .15s;}
+.azb-datebox:focus-within{border-color:var(--azb-blue);}
 .azb-datebox-cell{flex:1;padding:9px 14px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #E5E7EB;}
 .azb-datebox-cell:last-child{border-right:none;}
 .azb-datebox-cell label{font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;color:#026CB6;}
-.azb-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;border:none;background:none;padding:0;font-family:'Roboto',Arial,sans-serif;font-size:14px;font-weight:600;color:#1a1a1a;cursor:pointer;width:100%;}
+.azb-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;border:none;background:none;padding:0;font-family:'Roboto',Arial,sans-serif;font-size:14px;font-weight:400;color:var(--azb-navy);cursor:pointer;width:100%;}
 .azb-date-trigger svg{color:#8A96A3;flex-shrink:0;}
 .azb-date-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
 .azb-fields .azb-search-btn{flex:1 1 100%;margin-top:4px;}
@@ -826,8 +937,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-field label{font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:600;color:#003366;}
 .azb-field select,.azb-field input{font-family:'Roboto',Arial,sans-serif;font-size:14px;color:#1a1a1a;border:1.5px solid #D8DEE4;border-radius:8px;padding:11px 12px;background:#fff;outline:none;transition:border-color .15s;}
 .azb-field select:focus,.azb-field input:focus{border-color:#00a8e8;}
-.azb-search-btn{flex-shrink:0;min-height:46px;padding:8px 30px;background:#00a8e8;color:#fff;border:none;border-radius:8px;font-family:'Roboto',Arial,sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s;line-height:1.25;}
-.azb-search-btn:hover{background:#003366;}
+.azb-field-hint{display:flex;align-items:center;gap:4px;font-size:var(--azb-fs-2xs);color:var(--azb-text-muted);margin-top:2px;}
+.azb-field-hint svg{color:var(--azb-blue-mid);flex-shrink:0;}
+.azb-passenger-form .azb-field input:invalid:not(:placeholder-shown){border-color:var(--azb-red);}
+.azb-passenger-form .azb-field.has-error input{border-color:var(--azb-red);background:#FDF2F1;}
+.azb-field-error{display:none;align-items:center;gap:4px;font-size:var(--azb-fs-2xs);color:var(--azb-red);font-weight:600;margin-top:2px;}
+.azb-passenger-form .azb-field.has-error .azb-field-error{display:flex;}
+.azb-search-btn{flex-shrink:0;min-height:46px;padding:8px 30px;background:#00a8e8;color:#fff;border:none;border-radius:8px;font-family:'Roboto',Arial,sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s;line-height:1.25;}
+.azb-search-btn:hover{background:#003366;box-shadow:var(--azb-shadow-md);transform:translateY(-1px);}
 
 .azb-results-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
 .azb-results-count{font-family:'Roboto',Arial,sans-serif;font-size:14px;color:#606060;}
@@ -835,9 +952,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-sort label{font-family:'Roboto',Arial,sans-serif;font-size:13px;color:#003366;font-weight:700;}
 .azb-sort select{font-family:'Roboto',Arial,sans-serif;font-size:13px;border:1.5px solid #D8DEE4;border-radius:8px;padding:8px 10px;outline:none;}
 
-.azb-flight-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid #E5E7EB;font-family:'Roboto',Arial,sans-serif;cursor:pointer;transition:background .15s;}
-.azb-flight-card:hover{background:#F8FAFC;}
-.azb-flight-card:last-child{border-bottom:none;}
+.azb-flight-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:18px 16px;margin-bottom:10px;border:1.5px solid var(--azb-border-light);border-radius:var(--azb-radius-lg);font-family:'Roboto',Arial,sans-serif;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;}
+.azb-flight-card:hover{border-color:var(--azb-blue);box-shadow:var(--azb-shadow-sm);}
+.azb-flight-card:last-child{margin-bottom:0;}
 .azb-flight-main{flex:1;min-width:280px;}
 .azb-flight-route-row{display:flex;align-items:center;gap:16px;}
 .azb-flight-time-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;}
@@ -860,14 +977,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-price-currency{font-size:14px;font-weight:600;}
 .azb-price-int{font-size:26px;font-weight:500;}
 .azb-price-dec{font-size:15px;font-weight:500;}
-.azb-flight-cta{padding:9px 20px;border:1.5px solid #00a8e8;border-radius:6px;background:#fff;color:#00a8e8;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
-.azb-flight-cta:hover{background:#00a8e8;color:#fff;}
+.azb-flight-cta{padding:9px 20px;border:1.5px solid #00a8e8;border-radius:var(--azb-radius-sm);background:#fff;color:#00a8e8;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.azb-flight-cta:hover{background:#00a8e8;color:#fff;box-shadow:var(--azb-shadow-sm);}
 
 .azb-popular{margin-top:24px;padding-top:20px;border-top:1px solid #E5E7EB;}
 .azb-popular h3{font-family:'Roboto',Arial,sans-serif;font-size:15px;color:#003366;margin:0 0 10px;}
 .azb-popular-list{display:flex;flex-wrap:wrap;gap:8px;}
 .azb-route-chip{padding:8px 14px;border-radius:20px;border:1.5px solid #D8DEE4;background:#fff;color:#003366;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
-.azb-route-chip:hover{background:#00a8e8;border-color:#00a8e8;color:#fff;}
+.azb-route-chip:hover{background:#00a8e8;border-color:#00a8e8;color:#fff;box-shadow:var(--azb-shadow-sm);}
 
 .azb-modal-overlay{position:fixed;inset:0;background:rgba(0,51,102,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);}
 .azb-modal-overlay[hidden]{display:none;}
@@ -875,15 +992,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 @keyframes azbSlideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
 .azb-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;background:#f0f4f8;border-radius:50%;font-size:20px;line-height:1;color:#003366;cursor:pointer;}
 .azb-modal-title{color:#003366;font-size:19px;margin:0 0 16px;}
-.azb-modal-back{border:none;background:none;color:#00a8e8;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;cursor:pointer;padding:0;margin-bottom:12px;}
+.azb-modal-back{border:none;background:none;color:#00a8e8;font-family:'Roboto',Arial,sans-serif;font-size:13px;font-weight:700;cursor:pointer;padding:0;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;}
 .azb-modal-summary{margin-bottom:14px;padding:14px 16px;background:#F5F7FA;border-radius:10px;}
 .azb-summary-meta-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px solid #E5E7EB;font-size:12.5px;color:#606060;}
 .azb-summary-meta-row strong{color:#1a1a1a;}
 .azb-modal-summary .azb-flight-route{font-size:15px;}
+.azb-fare-rules{background:var(--azb-panel-1);border:1px solid var(--azb-border-light);border-radius:var(--azb-radius-md);padding:14px 16px;margin-bottom:16px;}
+.azb-fare-rules h4{margin:0 0 8px;font-size:13px;color:var(--azb-navy);}
+.azb-fare-rules ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.azb-fare-rules li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--azb-text-secondary);}
+.azb-fare-rules li svg{color:var(--azb-green);flex-shrink:0;}
+.azb-fare-rules li.is-muted{color:var(--azb-text-muted);}
+.azb-fare-rules li.is-muted svg{color:var(--azb-text-muted);}
 .azb-modal-section{margin-bottom:12px;}
 .azb-modal-section h4{font-size:13px;color:#003366;margin:0 0 4px;}
 .azb-modal-hint{font-size:12px;color:#8A96A3;margin:0 0 6px;}
 .azb-option-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.azb-payment-methods{grid-template-columns:repeat(2,1fr);margin-bottom:16px;}
+.azb-payment-methods .azb-option-card{padding:16px 12px;}
 .azb-option-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:9px 8px 8px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;}
 .azb-option-card:hover{border-color:#00a8e8;box-shadow:0 4px 12px rgba(0,168,232,0.12);}
 .azb-option-card input{position:absolute;top:6px;left:6px;margin:0;}
@@ -893,6 +1019,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-option-card-price{font-size:12.5px;font-weight:700;color:#00a8e8;}
 .azb-option-card-price s{color:#8A96A3;font-weight:400;margin-right:3px;}
 .azb-price-free{color:#1E9E5A;font-weight:800;text-transform:uppercase;letter-spacing:.3px;}
+.azb-terms-row{display:flex;align-items:flex-start;gap:8px;margin:4px 0 14px;cursor:pointer;font-size:12.5px;color:var(--azb-text-secondary);line-height:1.4;}
+.azb-terms-row input{margin-top:2px;flex-shrink:0;}
+.azb-terms-row a{color:var(--azb-blue-mid);font-weight:600;text-decoration:none;}
+.azb-terms-row a:hover{text-decoration:underline;}
 .azb-insurance-row{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;}
 .azb-insurance-row input{margin-top:3px;}
 .azb-insurance-text strong{display:block;font-size:14px;color:#1a1a1a;}
@@ -908,24 +1038,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-toast strong{color:#00a8e8;}
 @keyframes azbToastIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 
-.azb-checkout-page{position:fixed;inset:0;z-index:10001;background:#fff;overflow-y:auto;font-family:'Roboto',Arial,sans-serif;display:flex;flex-direction:column;}
+.azb-checkout-page{position:fixed;inset:0;z-index:10001;background:#fff;overflow-y:auto;font-family:'Roboto',Arial,sans-serif;display:flex;flex-direction:column;padding-bottom:30px;}
 .azb-checkout-page[hidden]{display:none;}
 .azb-checkout-header{display:flex;align-items:center;justify-content:center;padding:12px 32px;border-bottom:1px solid #E5E7EB;position:sticky;top:0;background:#fff;z-index:2;flex-shrink:0;}
 .azb-checkout-logo{display:inline-flex;text-decoration:none;cursor:pointer;}
 .azb-checkout-logo-img{width:88px;height:auto;object-fit:contain;}
-.azb-stepper{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;max-width:520px;margin:0 auto;flex-shrink:0;}
-.azb-step{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.azb-trust-strip{display:flex;align-items:center;justify-content:center;gap:var(--azb-space-2);padding:var(--azb-space-2) var(--azb-space-4);background:var(--azb-teal-tint);color:var(--azb-navy);font-family:'Roboto',Arial,sans-serif;font-size:var(--azb-fs-xs);font-weight:600;flex-shrink:0;}
+.azb-trust-strip svg{color:var(--azb-blue);flex-shrink:0;}
+.azb-checkout-stepper{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;max-width:520px;margin:0 auto;flex-shrink:0;}
+.azb-checkout-step-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
 .azb-step-circle{width:28px;height:28px;border-radius:50%;background:#E5E7EB;color:#8A96A3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:background .2s,color .2s;}
 .azb-step-label{font-size:11px;color:#8A96A3;font-weight:600;}
-.azb-step.is-active .azb-step-circle{background:#00a8e8;color:#fff;}
-.azb-step.is-active .azb-step-label{color:#003366;}
-.azb-step.is-done .azb-step-circle{background:#003366;color:#fff;}
+.azb-checkout-step-item.is-active .azb-step-circle{background:#00a8e8;color:#fff;}
+.azb-checkout-step-item.is-active .azb-step-label{color:#003366;}
+.azb-checkout-step-item.is-done .azb-step-circle{background:#003366;color:#fff;}
 .azb-step-line{width:40px;height:2px;background:#E5E7EB;margin-bottom:16px;}
 .azb-checkout-body{display:flex;gap:32px;max-width:960px;margin:0 auto;padding:6px 32px 30px;align-items:flex-start;flex:1;min-height:0;}
 .azb-checkout-main{flex:1;min-width:0;}
 .azb-checkout-step{animation:azbSlideUp .2s ease;}
 .azb-checkout-title{color:#003366;font-size:18px;margin:0 0 12px;}
-.azb-checkout-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;}
+.azb-checkout-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;margin-bottom:24px;}
 .azb-checkout-actions--end{justify-content:flex-end;}
 .azb-checkout-actions--center{justify-content:center;}
 .azb-checkout-actions .azb-confirm-btn{width:auto;min-height:46px;padding:0 30px;}
@@ -943,16 +1075,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-summary-total span{font-size:13px;font-weight:700;color:#003366;text-transform:uppercase;letter-spacing:.3px;}
 .azb-summary-total strong{font-size:24px;color:#00a8e8;font-weight:800;}
 .azb-summary-total{border-top:2px solid #003366;margin-top:8px;padding-top:12px;}
-.azb-pix-box{background:#F8FAFC;border-radius:12px;padding:26px;text-align:center;border:1px solid #E5E7EB;}
-.azb-pix-qr{width:180px;height:180px;margin:0 auto 16px;background:#fff;border-radius:10px;padding:10px;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,0.08);display:block;}
+.azb-trust-badges{display:flex;flex-direction:column;gap:var(--azb-space-2);margin-top:var(--azb-space-4);padding-top:var(--azb-space-3);border-top:1px solid var(--azb-border-light);}
+.azb-trust-badge{display:flex;align-items:center;gap:var(--azb-space-2);font-size:var(--azb-fs-2xs);color:var(--azb-text-secondary);font-weight:600;}
+.azb-trust-badge svg{color:var(--azb-blue-mid);flex-shrink:0;}
+.azb-pix-box{background:#F8FAFC;border-radius:var(--azb-radius-lg);padding:26px;text-align:center;border:1px solid #E5E7EB;}
+.azb-pix-brand{display:flex;align-items:center;justify-content:center;gap:var(--azb-space-2);margin-bottom:var(--azb-space-3);}
+.azb-pix-wordmark{display:inline-block;padding:2px 10px;border-radius:var(--azb-radius-sm);background:#32BCAD;color:#fff;font-weight:800;font-size:var(--azb-fs-sm);letter-spacing:.5px;}
+.azb-pix-brand-label{font-size:var(--azb-fs-2xs);color:var(--azb-text-secondary);font-weight:600;}
+.azb-pix-qr{width:180px;height:180px;margin:0 auto 16px;background:#fff;border-radius:10px;padding:10px;object-fit:contain;box-shadow:var(--azb-shadow-sm);display:block;}
 .azb-pix-qr span.is-off{background:transparent;}
 .azb-pix-hint{font-size:13px;color:#606060;margin:0 0 16px;}
 .azb-pix-code-row{display:flex;gap:8px;margin-bottom:14px;}
 .azb-pix-code{flex:1;font-family:'Roboto',Arial,sans-serif;font-size:12px;color:#606060;border:1.5px solid #D8DEE4;border-radius:8px;padding:11px 12px;background:#fff;text-overflow:ellipsis;}
 .azb-pix-copy-btn{margin:0;white-space:nowrap;}
 .azb-pix-timer{font-size:13px;color:#003366;font-weight:600;}
+.azb-pix-secure-note{display:flex;align-items:flex-start;gap:6px;margin-top:var(--azb-space-3);padding-top:var(--azb-space-3);border-top:1px dashed var(--azb-border);font-size:var(--azb-fs-2xs);color:var(--azb-text-muted);text-align:left;line-height:1.4;}
+.azb-pix-secure-note svg{color:var(--azb-blue-mid);flex-shrink:0;margin-top:1px;}
 .azb-checkout-success{text-align:center;max-width:420px;margin:0 auto;}
 .azb-success-icon{margin:0 auto 18px;width:56px;}
+.azb-success-check circle{fill:var(--azb-green);}
 .azb-success-text{color:#606060;font-size:14px;margin:0 0 18px;}
 .azb-success-text strong{color:#003366;font-size:16px;letter-spacing:1px;}
 
@@ -966,7 +1107,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
   .azb-option-cards{grid-template-columns:1fr;}
   .azb-checkout-body{flex-direction:column;padding:10px 20px 40px;}
   .azb-checkout-summary{width:auto;position:static;order:-1;}
-  .azb-stepper{gap:6px;}
+  .azb-checkout-stepper{gap:6px;}
   .azb-step-line{width:24px;}
   .azh-tab{min-width:96px;min-height:56px;font-size:12px;}
   .azh-card{padding:18px;}
@@ -980,8 +1121,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
   .azh-title{padding:16px 18px;}
   .azb-checkout-header{padding:10px 16px;}
   .azb-checkout-logo-img{width:76px;}
-  .azb-stepper{gap:2px;padding:10px 8px;}
-  .azb-step{gap:2px;}
+  .azb-checkout-stepper{gap:2px;padding:10px 8px;}
+  .azb-checkout-step-item{gap:2px;}
   .azb-step-label{font-size:10px;}
   .azb-step-line{width:14px;margin-bottom:14px;}
   .azb-checkout-body{padding:8px 16px 30px;}
@@ -1004,7 +1145,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 @media (max-height:760px) and (min-width:901px){
   .azb-checkout-header{padding:8px 32px;}
   .azb-checkout-logo-img{width:74px;}
-  .azb-stepper{padding:8px 20px;}
+  .azb-checkout-stepper{padding:8px 20px;}
   .azb-step-circle{width:24px;height:24px;font-size:12px;}
   .azb-step-line{margin-bottom:12px;}
   .azb-checkout-body{padding:4px 32px 16px;}
@@ -1185,6 +1326,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
         '<span>' + azbFormatDateLong(flight.date) + '</span>' +
         '<span>Duração: <strong>' + azbMinutesToDuration(flight.durationMin) + '</strong></span>' +
         '<span>' + passengers + ' passageiro' + (passengers > 1 ? 's' : '') + '</span>' +
+        '<span>Classe Econômica</span>' +
       '</div>';
   }
 
@@ -1342,7 +1484,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     document.getElementById('azb-checkout-step3').hidden = step !== 3;
     document.getElementById('azb-checkout-success').hidden = step !== 'success';
     document.getElementById('azb-stepper').hidden = step === 'success';
-    document.querySelectorAll('.azb-step').forEach(function(el){
+    document.querySelectorAll('.azb-checkout-step-item').forEach(function(el){
       var n = parseInt(el.dataset.step, 10);
       el.classList.remove('is-active', 'is-done');
       if(typeof step === 'number'){
@@ -1504,6 +1646,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     azbSetupDates();
     azbRenderPopularRoutes();
 
+    if(new URLSearchParams(window.location.search).get('pagamento') === 'confirmando'){
+      azbShowToast('Recebemos seu pagamento! Estamos confirmando — isso pode levar alguns instantes.');
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+
     var azbOpenPanels = ['azb-trip-dropdown','azb-pax-panel','azb-promo-dropdown'];
     function azbCloseAllPillPanels(except){
       azbOpenPanels.forEach(function(id){
@@ -1553,6 +1700,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     });
     document.getElementById('azb-pax-back').addEventListener('click', function(){
       document.getElementById('azb-pax-panel').hidden = true;
+    });
+
+    document.getElementById('azb-swap-btn').addEventListener('click', function(){
+      var origin = document.getElementById('azb-origin');
+      var destination = document.getElementById('azb-destination');
+      var tmp = origin.value;
+      origin.value = destination.value;
+      destination.value = tmp;
     });
 
     document.getElementById('azb-promo-pill').addEventListener('click', function(e){
@@ -1626,50 +1781,111 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
       this.value = v;
     });
 
-    document.getElementById('azb-passenger-form').addEventListener('submit', async function(e){
+    function azbValidateField(fieldEl){
+      var input = fieldEl.querySelector('input');
+      if(!input) return true;
+      var valid = input.checkValidity();
+      fieldEl.classList.toggle('has-error', !valid);
+      return valid;
+    }
+    document.querySelectorAll('#azb-passenger-form .azb-field').forEach(function(field){
+      var input = field.querySelector('input');
+      input.addEventListener('blur', function(){ azbValidateField(field); });
+      input.addEventListener('input', function(){ if(field.classList.contains('has-error')) azbValidateField(field); });
+      input.addEventListener('invalid', function(e){ e.preventDefault(); field.classList.add('has-error'); });
+    });
+
+    function azbPassengerPayload(){
+      return {
+        name: document.getElementById('azb-pax-name').value,
+        email: document.getElementById('azb-pax-email').value,
+        phone: document.getElementById('azb-pax-phone').value,
+        cpf: document.getElementById('azb-pax-cpf').value
+      };
+    }
+
+    document.getElementById('azb-passenger-form').addEventListener('submit', function(e){
       e.preventDefault();
+      var form = e.target;
+      if(!form.checkValidity()){
+        form.querySelectorAll('.azb-field').forEach(azbValidateField);
+        form.reportValidity();
+        return;
+      }
       azbUpdateModalTotal();
 
       if(azbCurrentPixId && !azbPixExpired){
+        document.getElementById('azb-payment-chooser').hidden = true;
+        document.getElementById('azb-pix-box-wrap').hidden = false;
         azbShowStep(3);
         azbStartPixPolling();
         return;
       }
 
-      var submitBtn = e.target.querySelector('button[type="submit"]');
-      var originalLabel = submitBtn.textContent;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Gerando cobrança Pix...';
+      document.getElementById('azb-payment-chooser').hidden = false;
+      document.getElementById('azb-pix-box-wrap').hidden = true;
+      var errEl = document.getElementById('azb-payment-error');
+      errEl.textContent = '';
+      errEl.style.display = 'none';
+      azbShowStep(3);
+    });
+
+    document.getElementById('azb-payment-continue').addEventListener('click', async function(){
+      var method = document.querySelector('input[name="azb-payment-method"]:checked').value;
+      var btn = this;
+      var originalLabel = btn.textContent;
+      var errorEl = document.getElementById('azb-payment-error');
+      errorEl.textContent = '';
+      errorEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = method === 'card' ? 'Abrindo pagamento seguro...' : 'Gerando cobrança Pix...';
       try {
         var total = azbUpdateModalTotal();
+        if(method === 'card'){
+          var cardRes = await fetch('/api/checkout/card', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              flight: azbSelectedFlight,
+              passenger: azbPassengerPayload(),
+              pricing: { total: total, tracking: azbGetTracking() }
+            })
+          });
+          var cardData = await cardRes.json();
+          if(!cardRes.ok || !cardData.checkoutUrl) throw new Error(cardData.error || 'Falha ao abrir pagamento com cartão.');
+          window.location.href = cardData.checkoutUrl;
+          return;
+        }
+
         var res = await fetch('/api/checkout/pix', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             flight: azbSelectedFlight,
-            passenger: {
-              name: document.getElementById('azb-pax-name').value,
-              email: document.getElementById('azb-pax-email').value,
-              phone: document.getElementById('azb-pax-phone').value,
-              cpf: document.getElementById('azb-pax-cpf').value
-            },
+            passenger: azbPassengerPayload(),
             pricing: { total: total, tracking: azbGetTracking() }
           })
         });
-        if(!res.ok) throw new Error('Falha ao gerar a cobrança Pix.');
         var data = await res.json();
+        if(!res.ok) throw new Error(data.error || 'Falha ao gerar a cobrança Pix.');
         azbCurrentPixId = data.id;
         document.getElementById('azb-pix-qr').src = 'data:image/png;base64,' + data.qrCodeBase64;
         document.getElementById('azb-pix-code').value = data.qrCodeText;
-        azbShowStep(3);
+        document.getElementById('azb-payment-chooser').hidden = true;
+        document.getElementById('azb-pix-box-wrap').hidden = false;
         azbStartPixCountdown();
         azbStartPixPolling();
       } catch(err){
-        azbShowToast('Não foi possível gerar o Pix agora. Tente novamente.');
+        errorEl.textContent = err.message || 'Não foi possível continuar agora. Tente novamente.';
+        errorEl.style.display = 'flex';
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+        btn.disabled = false;
+        btn.textContent = originalLabel;
       }
+    });
+
+    document.getElementById('azb-step3-back-pix').addEventListener('click', function(){
+      azbShowStep(2);
     });
 
     document.getElementById('azb-pix-copy').addEventListener('click', function(){
