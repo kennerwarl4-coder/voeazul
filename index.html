@@ -637,12 +637,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
             <label class="azb-option-card">
               <input type="radio" name="azb-baggage" value="89">
               <span class="azb-option-card-title">1 mala (23kg)</span>
-              <span class="azb-option-card-price">R$ 89</span>
+              <span class="azb-option-card-price"><s>R$ 89</s> <span class="azb-price-free">Grátis</span></span>
             </label>
             <label class="azb-option-card">
               <input type="radio" name="azb-baggage" value="150">
               <span class="azb-option-card-title">2 malas (23kg cada)</span>
-              <span class="azb-option-card-price">R$ 150</span>
+              <span class="azb-option-card-price"><s>R$ 150</s> <span class="azb-price-free">Grátis</span></span>
             </label>
           </div>
         </div>
@@ -658,12 +658,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
             <label class="azb-option-card">
               <input type="radio" name="azb-seat" value="60">
               <span class="azb-option-card-title">Preferencial</span>
-              <span class="azb-option-card-price">R$ 60</span>
+              <span class="azb-option-card-price"><s>R$ 60</s> <span class="azb-price-free">Grátis</span></span>
             </label>
             <label class="azb-option-card">
               <input type="radio" name="azb-seat" value="120">
               <span class="azb-option-card-title">Premium</span>
-              <span class="azb-option-card-price">R$ 120</span>
+              <span class="azb-option-card-price"><s>R$ 120</s> <span class="azb-price-free">Grátis</span></span>
             </label>
           </div>
         </div>
@@ -673,7 +673,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
             <input type="checkbox" id="azb-insurance">
             <span class="azb-insurance-text">
               <strong>Seguro de viagem</strong>
-              <small>Cancelamento grátis + proteção contra atrasos por R$45</small>
+              <small>Cancelamento grátis + proteção contra atrasos — <s>R$ 45</s> <span class="azb-price-free">Grátis</span></small>
             </span>
           </label>
         </div>
@@ -891,6 +891,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
 .azb-option-card-title{font-weight:700;font-size:12.5px;color:#1a1a1a;margin-top:4px;}
 .azb-option-card-sub{font-size:10.5px;color:#8A96A3;line-height:1.25;}
 .azb-option-card-price{font-size:12.5px;font-weight:700;color:#00a8e8;}
+.azb-option-card-price s{color:#8A96A3;font-weight:400;margin-right:3px;}
+.azb-price-free{color:#1E9E5A;font-weight:800;text-transform:uppercase;letter-spacing:.3px;}
 .azb-insurance-row{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border:1.5px solid #E5E7EB;border-radius:10px;cursor:pointer;}
 .azb-insurance-row input{margin-top:3px;}
 .azb-insurance-text strong{display:block;font-size:14px;color:#1a1a1a;}
@@ -1201,8 +1203,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
       var durationMin = 55 + Math.floor(Math.random()*185);
       var stops = Math.random() < 0.75 ? 0 : 1;
       if(stops === 1) durationMin += 45 + Math.floor(Math.random()*60);
-      // Calibrado com a tarifa média real da Azul (~R$740 o trecho, pesquisa ago/2026) e depois dividido pela metade.
-      var marketPrice = 250 + Math.random()*900;
+      // Calibrado com a tarifa média real da Azul (~R$740 o trecho, pesquisa ago/2026), dividido pela metade
+      // e limitado a R$300 (teto por transação da conta EvoPay usada no Pix).
+      var marketPrice = 250 + Math.random()*350;
       var price = Math.round(marketPrice / 2);
       var flexible = Math.random() < 0.4;
       var baggageIncluded = Math.random() < 0.35;
@@ -1321,14 +1324,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #026C
     var seat = parseInt(seatInput.value, 10);
     var baggage = parseInt(baggageInput.value, 10);
     var insuranceChecked = document.getElementById('azb-insurance').checked;
-    var insurance = insuranceChecked ? 45 : 0;
     var base = azbSelectedFlight ? azbSelectedFlight.price : 0;
-    var total = base + baggage + seat + insurance;
+    // Bagagem, assento e seguro são cortesia (grátis) — não entram na cobrança.
+    var total = base;
     document.getElementById('azb-baggage-hint').textContent = AZB_BAGGAGE_HINTS[baggageInput.value] || '';
     document.getElementById('azb-summary-base').textContent = azbFmt(base);
-    document.getElementById('azb-summary-baggage').textContent = baggage ? azbFmt(baggage) : 'Não incluída';
-    document.getElementById('azb-summary-seat').textContent = seat ? azbFmt(seat) : 'Básico (grátis)';
-    document.getElementById('azb-summary-insurance').textContent = insuranceChecked ? azbFmt(45) : 'Não incluído';
+    document.getElementById('azb-summary-baggage').textContent = baggage ? (azbFmt(baggage) + ' → Grátis') : 'Não incluída';
+    document.getElementById('azb-summary-seat').textContent = seat ? (azbFmt(seat) + ' → Grátis') : 'Básico (grátis)';
+    document.getElementById('azb-summary-insurance').textContent = insuranceChecked ? 'R$ 45 → Grátis' : 'Não incluído';
     document.getElementById('azb-summary-total-value').textContent = azbFmt(total);
     return total;
   }
